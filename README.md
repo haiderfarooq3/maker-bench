@@ -8,6 +8,8 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Ever
 
 Demo (55 s, made with this skill): "How your phone finds you using clocks in space", https://youtube.com/shorts/zMQryMFmXCI
 
+Write-up: [maker-bench: a free Claude Code skill that makes 3D explainer videos in code](https://haiderfarooq.dev/blog/maker-bench-3d-explainer-videos-in-code). How it works, what it took from cel-story, and what it still can't do.
+
 A 10 second clip is in [docs/demo.mp4](docs/demo.mp4). The full example is in [examples/gps](examples/gps).
 
 ## What you get
