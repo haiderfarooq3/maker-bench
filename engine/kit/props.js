@@ -53,7 +53,7 @@ const PROPS = {
       g.add(mesh(geo.cyl(0.018, 0.018, 0.02, 12), mat({ color: '#cfcfd4', metal: 0.9, rough: 0.25 }), { at: [-L * 0.18 + W * 0.05, Y + 0.072, 0] }));
       g.add(mesh(geo.rbox(W * 0.3, 0.035, W * 0.3, 0.006), mat({ color: '#1d1f24', rough: 0.45 }), { at: [L * 0.12, Y + 0.018, -W * 0.05] }));
     } else if (mod === 'shield') { // a metal shield can, like a radio module
-      g.add(mesh(geo.rbox(L * 0.42, 0.05, W * 0.62, 0.008), mat({ color: '#c9ccd1', metal: 0.85, rough: 0.42 }), { at: [-L * 0.2, Y + 0.025, 0] }));
+      g.add(mesh(geo.rbox(L * 0.42, 0.05, W * 0.62, 0.008), mat({ color: '#b9bdc4', metal: 0.6, rough: 0.55 }), { at: [-L * 0.2, Y + 0.025, 0] }));
     } else if (mod === 'chip') {
       g.add(mesh(geo.rbox(W * 0.38, 0.035, W * 0.38, 0.006), mat({ color: '#1d1f24', rough: 0.45 }), { at: [-L * 0.05, Y + 0.018, 0] }));
     }
