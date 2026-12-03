@@ -1,0 +1,1 @@
+{ "lead": 0.25, "tail": 1.0, "lines": [ { "id": "open", "text": "Meet a tiny radio board on a cutting mat.", "after": 0.25 }, { "id": "wave", "text": "It sends out signals in rings, like ripples on a pond.", "after": 0.25 }, { "id": "catch", "text": "And a phone nearby picks them up." } ] }

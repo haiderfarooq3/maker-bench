@@ -1,0 +1,85 @@
+{
+ "lead": 0.25,
+ "tail": 1.2,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your phone finds you anywhere on Earth just by listening to clocks in space.",
+   "after": 0.25,
+   "file": "hook.wav"
+  },
+  {
+   "id": "orbit",
+   "text": "GPS satellites circle the Earth twice a day, 20,200 km up.",
+   "say": "GPS satellites circle the Earth twice a day, twenty thousand two hundred kilometers up.",
+   "after": 0.2,
+   "file": "orbit.wav"
+  },
+  {
+   "id": "clocks",
+   "text": "Each one carries atomic clocks and keeps broadcasting its time and position.",
+   "after": 0.2,
+   "file": "clocks.wav"
+  },
+  {
+   "id": "listen",
+   "text": "The GPS chip in your phone only listens. It never talks back.",
+   "after": 0.25,
+   "file": "listen.wav"
+  },
+  {
+   "id": "light",
+   "text": "Signals travel at the speed of light, so each trip takes a tiny fraction of a second.",
+   "after": 0.2,
+   "file": "light.wav"
+  },
+  {
+   "id": "measure",
+   "text": "Your phone times each trip, and that time gives its distance to each satellite.",
+   "after": 0.2,
+   "file": "measure.wav"
+  },
+  {
+   "id": "bubble",
+   "text": "One distance puts you somewhere on a giant bubble around that satellite.",
+   "after": 0.2,
+   "file": "bubble.wav"
+  },
+  {
+   "id": "three",
+   "text": "Three distances narrow it down to one point.",
+   "after": 0.25,
+   "file": "three.wav"
+  },
+  {
+   "id": "four",
+   "text": "But your phone has a cheap clock, so a fourth satellite corrects its timing.",
+   "after": 0.25,
+   "file": "four.wav"
+  },
+  {
+   "id": "sky",
+   "text": "Under open sky, phones are typically accurate to within 4.9 meters.",
+   "say": "Under open sky, phones are typically accurate to within four point nine meters.",
+   "after": 0.25,
+   "file": "sky.wav"
+  },
+  {
+   "id": "city",
+   "text": "In a city, tall buildings block the signals and bounce them around.",
+   "after": 0.2,
+   "file": "city.wav"
+  },
+  {
+   "id": "bounce",
+   "text": "A bounced signal travels farther, so your phone thinks that satellite is farther away.",
+   "after": 0.25,
+   "file": "bounce.wav"
+  },
+  {
+   "id": "dot",
+   "text": "That's why your blue dot jumps around between tall buildings.",
+   "file": "dot.wav"
+  }
+ ]
+}
