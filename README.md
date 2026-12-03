@@ -6,7 +6,9 @@ It's a free Claude Code skill. No paid APIs, no API keys, no stock footage. Ever
 
 ![18 shots from the example piece](docs/strip.jpg)
 
-A 10 second clip is in [docs/demo.mp4](docs/demo.mp4). The full example, "How GPS finds your phone", is in [examples/gps](examples/gps).
+Demo (55 s, made with this skill): "How your phone finds you using clocks in space", https://youtube.com/shorts/zMQryMFmXCI
+
+A 10 second clip is in [docs/demo.mp4](docs/demo.mp4). The full example is in [examples/gps](examples/gps).
 
 ## What you get
 
