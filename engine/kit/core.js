@@ -158,7 +158,7 @@ export function tileTex(key, a, b, { n = 8, grout = '#00000022', size = 512, rep
   }, { repeat });
 }
 export function plankTex(key, base, { n = 6, size = 256, repeat = [1, 1], vertical = false } = {}) {
-  return canvasTex(`plank|${key}|${vertical}`, size, size, (x, w, h) => {
+  return canvasTex(`plank|${key}|${css(base)}|${n}|${size}|${vertical}`, size, size, (x, w, h) => {
     const R = RNG('plank', key); const s = h / n;
     for (let i = 0; i < n; i++) { x.fillStyle = css(shade(base, R.r(-0.05, 0.04))); if (vertical) x.fillRect(i * s, 0, s, h); else x.fillRect(0, i * s, w, s); }
     x.strokeStyle = css(shade(base, -0.22)); x.lineWidth = 3;
