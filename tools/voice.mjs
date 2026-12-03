@@ -33,8 +33,9 @@ function scratch(text, out) {
 }
 
 // decode a take to 48 kHz mono s16, trimmed of the silence around it
+// (-55 dB and 0.1 s kept on each side: a tighter trim clipped soft word endings, "help" came out as "hell")
 function decode(file) {
-  const trim = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02';
+  const trim = 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.1';
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-af', `${trim},areverse,${trim},areverse`, '-ac', '1', '-ar', String(SR), '-f', 's16le', '-'], { maxBuffer: 1 << 30 });
   if (r.status !== 0) { console.error('could not decode', file, r.stderr.toString()); process.exit(1); }
   return r.stdout;
