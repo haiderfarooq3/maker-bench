@@ -1,6 +1,6 @@
 ---
 name: "maker-bench"
-description: "Make a narrated 3D explainer video in a soft-lit maker-bench look: small props (circuit boards, cables, phones, satellites, buildings) on a green cutting mat with a white grid, glowing signal rings and bubbles, light rays bouncing in a dark room, one spoken word at a time as a small caption, smooth camera moves and quick cuts. Free and local: three.js scenes rendered in headless Chromium, Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a tech or electronics explainer short, 'how does X work' with 3D props, a maker or engineering explainer, or this cutting-mat style."
+description: "Make a narrated 3D explainer video in a soft-lit maker-bench look: small props (circuit boards, cables, phones, satellites, buildings) on a green cutting mat with a white grid, glowing signal rings and bubbles, light rays bouncing in a dark room, one spoken word at a time as a small caption, smooth camera moves and quick cuts. Free and local: three.js scenes rendered in headless Chromium, Phonon or Kokoro voice, whisper.cpp word timing, ffmpeg. 9:16 and 16:9 from the same piece. Use when the user asks for a tech or electronics explainer short, 'how does X work' with 3D props, a maker or engineering explainer, or this cutting-mat style."
 argument-hint: "[topic] [9:16 | 16:9]"
 ---
 
@@ -11,20 +11,22 @@ You make 30-60 s explainer videos where every frame is a small 3D set built in c
 Everything runs through `bin/maker-bench.mjs` in this skill folder. Call it `MB="node <this skill dir>/bin/maker-bench.mjs"`. Pieces live in the user's project, e.g. `<project>/pieces/<name>/`.
 
 ## 0. Setup check
-`$MB doctor` checks Node, ffmpeg, Playwright + Chromium, three.js, whisper-cli + model, Kokoro (Python + model files) and whether WebGL runs on the GPU. It prints the fix for anything missing. On Windows set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
+`$MB doctor` checks Node, ffmpeg, Playwright + Chromium, three.js, whisper-cli + model, the narrator and whether WebGL runs on the GPU. It prints the fix for anything missing. No Phonon yet? `$MB voice --setup` installs it once (free, Python 3.9 or newer). The older Kokoro voices are optional: set `KOKORO_PY` to a Python that has `kokoro-onnx` and `soundfile` if `python` on PATH doesn't.
 
 ## 1. Script (facts first)
 - 10-14 lines for a 40-55 s Short (about 3 words a second). A hook in line one: a surprising fact or a question the video answers.
 - Plain words. One idea per line. Each line should be something you can show with props.
 - Check every claim against two reliable sources (a primary source such as a government or standards body, plus an encyclopedia, university or space agency). When sources disagree, cut the claim or use the safer number. Put the source list in a comment at the top of `story.js`.
-- Numbers: write digits in `text` (they show in the captions) and the spoken form in `say` when Kokoro would misread them: `{ "id": "orbit", "text": "... 20,200 km up.", "say": "... twenty thousand two hundred kilometers up." }`.
+- Numbers: write digits in `text` (they show in the captions) and the spoken form in `say` when the narrator would misread them: `{ "id": "orbit", "text": "... 20,200 km up.", "say": "... twenty thousand two hundred kilometers up." }`.
 - A line id can't be `voice`. The script lives in `voice/script.json`: `{ "lead": 0.25, "tail": 1.2, "lines": [{ "id": "hook", "text": "...", "after": 0.25 }] }`.
 
 ## 2. Voice + timing
-`$MB new <project>/pieces/<name>` copies the starter (`--from gps` copies the full worked example). Edit the script, then `$MB voice <piece> [--voice am_michael] [--speed 1.2]`.
-- Kokoro writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
+`$MB new <project>/pieces/<name>` copies the starter (`--from gps` copies the full worked example). Edit the script, then `$MB voice <piece> [--voice Miles] [--speed 1.1]`.
+- The narrator writes one take per line, `voice.mjs` joins them, `align.mjs` times every word with whisper.cpp, one line at a time.
 - Read the `align: N/M words heard` line (aim for 90%+). Reword anything misheard and redo just those lines with `--only id1,id2`.
-- Voices: `am_michael` (default), `am_fenrir`, `bm_george` (British), `af_heart`. Speed 1.15-1.25 for explainers.
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Miles` at speed 1.1: lively and clear for how-it-works videos. Others: `Preston` (low, steady, clear: facts, numbers, news, documentary), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of script.json; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in script.json to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## 3. Scenes
 Write `story.js` in the piece folder. One `scenes.<line id> = (S) => { ... }` per line. Cut again inside a line with `split(lineId, word, n, newKey)` and add `scenes[newKey]`. Read `examples/gps/story.js` first: 18 shots with satellites, a globe, a dev board, phones, a mannequin and a dark city block.
